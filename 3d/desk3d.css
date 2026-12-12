@@ -1,0 +1,57 @@
+/* DOFF02 3D gallery: sits in Dhyana's own .product-hero__main-image frame, in their palette */
+.d3 { position: relative; aspect-ratio: 4/3; background: radial-gradient(ellipse at 50% 40%, #fbf8f2 0%, #efe8dc 70%, #e6dccb 100%); }
+.d3 model-viewer { width: 100%; height: 100%; --poster-color: transparent; --progress-bar-color: #b87d56; outline: none; }
+.d3__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.d3.is-photo .d3__photo { opacity: 1; pointer-events: auto; }
+.d3.is-photo .d3__dims, .d3.is-photo .d3__hint { display: none; }
+
+.d3__chip { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  background: #1a1a1acc; color: #fff; font: 600 12px/1 Inter, sans-serif; letter-spacing: .02em; backdrop-filter: blur(6px); z-index: 2; }
+.d3__chip .material-symbols-outlined { font-size: 16px; color: #d4a574; }
+
+.d3__bar { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; z-index: 2; }
+.d3__btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #3e3e3e22;
+  background: #ffffffe6; color: #1a1a1a; font: 600 13px/1 Inter, sans-serif; cursor: pointer; backdrop-filter: blur(6px); transition: background .2s, color .2s; }
+.d3__btn .material-symbols-outlined { font-size: 18px; }
+.d3__btn:hover { background: #fff; color: #b87d56; }
+.d3__btn.is-on { background: #b87d56; color: #fff; border-color: #b87d56; }
+.d3__btn--ar { margin-left: auto; background: linear-gradient(135deg, #d4a574, #b87d56); color: #fff; border: 0; }
+.d3__btn--ar:hover { color: #fff; filter: brightness(1.05); }
+.d3__seg { display: inline-flex; padding: 3px; border-radius: 999px; background: #ffffffe6; border: 1px solid #3e3e3e22; }
+.d3__seg button { height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: none; font: 600 12px/1 Inter, sans-serif; color: #3e3e3e; cursor: pointer; }
+.d3__seg button.is-on { background: #1a1a1a; color: #fff; }
+
+.d3__hint { position: absolute; top: 16px; right: 16px; font: 500 12px/1.3 Inter, sans-serif; color: #3e3e3e99; z-index: 2; text-align: right; }
+
+/* dimensions: hotspots + svg lines (model-viewer's dimension pattern) */
+.d3__dims { display: none; }
+.d3.show-dims .d3__dims { display: block; }
+.d3__dimsvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.d3__dimsvg line { stroke: #b87d56; stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+.d3 .dim { display: none; padding: 4px 9px; border-radius: 6px; background: #1a1a1a; color: #fff; font: 600 12px/1 Inter, sans-serif; white-space: nowrap; border: 0; }
+.d3.show-dims .dim { display: block; }
+.d3 .dot { display: none; width: 1px; height: 1px; border: 0; padding: 0; background: none; }
+
+.d3__qr { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #1a1a1acc; z-index: 3; }
+.d3__qr.is-open { display: flex; }
+.d3__qr-card { max-width: 320px; padding: 22px; border-radius: 14px; background: #fff; text-align: center; font: 400 14px/1.5 Inter, sans-serif; color: #3e3e3e; }
+.d3__qr-card h4 { margin: 0 0 6px; font: 700 18px/1.3 'Playfair Display', serif; color: #1a1a1a; }
+.d3__qr-card button { margin-top: 12px; }
+
+/* finishes, under the frame */
+.d3-fin { margin-top: 16px; display: grid; gap: 12px; }
+.d3-fin__row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.d3-fin__label { min-width: 78px; font: 600 12px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #d4a574; }
+.d3-fin__name { font: 500 13px/1 Inter, sans-serif; color: #ffffffb3; margin-left: 4px; }
+.d3-sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #ffffff33; cursor: pointer; padding: 0; box-shadow: inset 0 0 0 2px #00000014;
+  transition: transform .15s, border-color .15s; }
+.d3-sw:hover { transform: scale(1.08); }
+.d3-sw.is-on { border-color: #d4a574; box-shadow: 0 0 0 2px #d4a57466; }
+.d3-credit { margin-top: 10px; font: 400 11px/1.4 Inter, sans-serif; color: #ffffff66; }
+
+.d3:fullscreen { aspect-ratio: auto; }
+@media (max-width: 640px) {
+  .d3__btn span.txt { display: none; }
+  .d3__btn { padding: 0 11px; }
+  .d3__hint { display: none; }
+}
